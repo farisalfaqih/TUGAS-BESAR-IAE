@@ -1,0 +1,73 @@
+services:
+  # =========================
+  # DATABASE & CACHE
+  # =========================
+  mongo:
+    image: mongo:6
+    container_name: simtabi-mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  redis:
+    image: redis:7
+    container_name: simtabi-redis
+    ports:
+      - "6379:6379"
+
+  # =========================
+  # AUTH SERVICE
+  # =========================
+  auth-service:
+    build: ./services/auth-service
+    container_name: auth-service
+    ports:
+      - "4001:4001"
+    env_file:
+      - ./services/auth-service/.env
+    depends_on:
+      - redis
+    restart: unless-stopped
+
+  # =========================
+  # USER SERVICE
+  # =========================
+  user-service:
+    build: ./services/user-service
+    container_name: user-service
+    ports:
+      - "4002:4002"
+    env_file:
+      - ./services/user-service/.env
+    restart: unless-stopped
+
+  # =========================
+  # BIMBINGAN SERVICE
+  # =========================
+  bimbingan-service:
+    build: ./services/bimbingan-service
+    container_name: bimbingan-service
+    ports:
+      - "4003:4003"
+    restart: unless-stopped
+
+  # =========================
+  # GATEWAY SERVICE
+  # =========================
+  gateway-service:
+    build: ./services/gateway-service
+    container_name: gateway-service
+    ports:
+      - "4000:4000"
+    depends_on:
+      - auth-service
+      - user-service
+      - bimbingan-service
+    restart: unless-stopped
+
+# =========================
+# VOLUMES
+# =========================
+volumes:
+  mongo_data:

@@ -1,0 +1,13 @@
+{
+  "name": "bimbingan-service",
+  "version": "1.0.0",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js"
+  },
+  "dependencies": {
+    "@apollo/server": "^4.10.0",
+    "@apollo/subgraph": "^2.6.0",
+    "graphql": "^16.8.1"
+  }
+}
